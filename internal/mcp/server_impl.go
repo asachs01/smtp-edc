@@ -13,40 +13,40 @@ import (
 
 // Parameter structs for each tool
 type TestConnectionArgs struct {
-	Server     string `json:"server" jsonschema:"description=SMTP server hostname or IP,required"`
-	Port       int    `json:"port,omitempty" jsonschema:"description=SMTP server port (default 587)"`
-	Username   string `json:"username,omitempty" jsonschema:"description=Authentication username"`
-	Password   string `json:"password,omitempty" jsonschema:"description=Authentication password"`
-	AuthType   string `json:"authType,omitempty" jsonschema:"description=Authentication type,enum=plain,enum=login,enum=cram-md5"`
-	StartTLS   bool   `json:"starttls,omitempty" jsonschema:"description=Use STARTTLS"`
-	SkipVerify bool   `json:"skipVerify,omitempty" jsonschema:"description=Skip TLS certificate verification"`
+	Server     string `json:"server" jsonschema:"SMTP server hostname or IP"`
+	Port       int    `json:"port,omitempty" jsonschema:"SMTP server port (default 587)"`
+	Username   string `json:"username,omitempty" jsonschema:"Authentication username"`
+	Password   string `json:"password,omitempty" jsonschema:"Authentication password"`
+	AuthType   string `json:"authType,omitempty" jsonschema:"Authentication type: plain, login, or cram-md5"`
+	StartTLS   bool   `json:"starttls,omitempty" jsonschema:"Use STARTTLS"`
+	SkipVerify bool   `json:"skipVerify,omitempty" jsonschema:"Skip TLS certificate verification"`
 }
 
 type SendEmailArgs struct {
-	Server     string   `json:"server" jsonschema:"description=SMTP server hostname or IP,required"`
-	Port       int      `json:"port,omitempty" jsonschema:"description=SMTP server port (default 587)"`
-	Username   string   `json:"username,omitempty" jsonschema:"description=Authentication username"`
-	Password   string   `json:"password,omitempty" jsonschema:"description=Authentication password"`
-	From       string   `json:"from" jsonschema:"description=Sender email address,required"`
-	To         []string `json:"to" jsonschema:"description=Recipient email addresses,required"`
-	CC         []string `json:"cc,omitempty" jsonschema:"description=CC recipients"`
-	BCC        []string `json:"bcc,omitempty" jsonschema:"description=BCC recipients"`
-	Subject    string   `json:"subject" jsonschema:"description=Email subject,required"`
-	Body       string   `json:"body" jsonschema:"description=Email body content,required"`
-	IsHTML     bool     `json:"isHTML,omitempty" jsonschema:"description=Whether the body is HTML"`
-	AuthType   string   `json:"authType,omitempty" jsonschema:"description=Authentication type,enum=plain,enum=login,enum=cram-md5"`
-	StartTLS   bool     `json:"starttls,omitempty" jsonschema:"description=Use STARTTLS"`
-	SkipVerify bool     `json:"skipVerify,omitempty" jsonschema:"description=Skip TLS certificate verification"`
+	Server     string   `json:"server" jsonschema:"SMTP server hostname or IP"`
+	Port       int      `json:"port,omitempty" jsonschema:"SMTP server port (default 587)"`
+	Username   string   `json:"username,omitempty" jsonschema:"Authentication username"`
+	Password   string   `json:"password,omitempty" jsonschema:"Authentication password"`
+	From       string   `json:"from" jsonschema:"Sender email address"`
+	To         []string `json:"to" jsonschema:"Recipient email addresses"`
+	CC         []string `json:"cc,omitempty" jsonschema:"CC recipients"`
+	BCC        []string `json:"bcc,omitempty" jsonschema:"BCC recipients"`
+	Subject    string   `json:"subject" jsonschema:"Email subject"`
+	Body       string   `json:"body" jsonschema:"Email body content"`
+	IsHTML     bool     `json:"isHTML,omitempty" jsonschema:"Whether the body is HTML"`
+	AuthType   string   `json:"authType,omitempty" jsonschema:"Authentication type: plain, login, or cram-md5"`
+	StartTLS   bool     `json:"starttls,omitempty" jsonschema:"Use STARTTLS"`
+	SkipVerify bool     `json:"skipVerify,omitempty" jsonschema:"Skip TLS certificate verification"`
 }
 
 type ValidateAddressesArgs struct {
-	Addresses []string `json:"addresses" jsonschema:"description=Email addresses to validate,required"`
-	CheckMX   bool     `json:"checkMX,omitempty" jsonschema:"description=Check MX records for domains"`
+	Addresses []string `json:"addresses" jsonschema:"Email addresses to validate"`
+	CheckMX   bool     `json:"checkMX,omitempty" jsonschema:"Check MX records for domains"`
 }
 
 type LoadTemplateArgs struct {
-	TemplateName string                 `json:"templateName" jsonschema:"description=Name of the template to load,required"`
-	Variables    map[string]interface{} `json:"variables,omitempty" jsonschema:"description=Variables to substitute in the template"`
+	TemplateName string                 `json:"templateName" jsonschema:"Name of the template to load"`
+	Variables    map[string]interface{} `json:"variables,omitempty" jsonschema:"Variables to substitute in the template"`
 }
 
 // Service instances (package level for access by handlers)
